@@ -1,14 +1,53 @@
 import { useState, FormEvent } from "react";
 import Layout from "@/components/Layout";
 import { toast } from "sonner";
+import { useSEO } from "@/hooks/useSEO";
+
+const INITIAL_FORM = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  message: "",
+  website: "", // Honeypot field for spam bots
+};
 
 const Contact = () => {
-  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", message: "" });
+  useSEO({
+    title: "Contact — DesignsPlan",
+    description:
+      "Get in touch with DesignsPlan for residential, commercial, or institutional architectural design and building plan inquiries.",
+    path: "/contact",
+  });
 
-  const handleSubmit = (e: FormEvent) => {
+  const [form, setForm] = useState(INITIAL_FORM);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    toast.success("Message sent. We'll be in touch.");
-    setForm({ firstName: "", lastName: "", email: "", message: "" });
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        toast.error(data.error || "Failed to send message. Please try again.");
+        return;
+      }
+
+      toast.success("Message sent. We'll be in touch.");
+      setForm(INITIAL_FORM);
+    } catch {
+      toast.error("Network error. Please check your connection and try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -24,6 +63,16 @@ const Contact = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] gap-16 mt-16">
           <form onSubmit={handleSubmit} className="space-y-8">
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={form.website}
+              onChange={(e) => setForm({ ...form, website: e.target.value })}
+              className="hidden"
+            />
             <div className="grid grid-cols-2 gap-6">
               <div>
                 <label className="block text-xs tracking-architectural uppercase text-muted-foreground mb-2 font-body font-normal">
@@ -76,9 +125,10 @@ const Contact = () => {
             </div>
             <button
               type="submit"
-              className="text-sm tracking-architectural uppercase font-body font-normal border-b border-foreground pb-1 hover:text-muted-foreground hover:border-muted-foreground transition-colors duration-300 active:scale-[0.97]"
+              disabled={isSubmitting}
+              className="text-sm tracking-architectural uppercase font-body font-normal border-b border-foreground pb-1 hover:text-muted-foreground hover:border-muted-foreground transition-colors duration-300 active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Send Message
+              {isSubmitting ? "Sending..." : "Send Message"}
             </button>
           </form>
 
