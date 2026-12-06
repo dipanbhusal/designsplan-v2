@@ -1,0 +1,47 @@
+backend:
+  name: github
+  repo: dipanbhusal/designsplan-v2
+  branch: main
+  base_url: https://designsplan-v2.vercel.app
+  auth_endpoint: /api/auth
+
+# Enable local backend for local development:
+# Run `PORT=8082 npx decap-server` in a second terminal to edit locally without GitHub OAuth
+local_backend:
+  url: http://localhost:8082/api/v1
+
+logo_url: /admin/logo.svg
+site_url: https://designsplan-v2.vercel.app
+display_url: https://designsplan-v2.vercel.app
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "blog"
+    label: "Blog Posts"
+    label_singular: "Blog Post"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Excerpt", name: "excerpt", widget: "text" }
+      - {
+          label: "Date",
+          name: "date",
+          widget: "datetime",
+          date_format: "MMM YYYY",
+          time_format: false,
+          format: "YYYY-MM-DD",
+        }
+      - {
+          label: "Category",
+          name: "category",
+          widget: "select",
+          options: ["Design", "Insights", "Process", "Architecture"],
+          default: "Design",
+        }
+      - { label: "Body", name: "body", widget: "markdown" }
