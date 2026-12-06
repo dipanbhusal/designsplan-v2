@@ -164,3 +164,25 @@ category: "Design"
 
 Write your article content here using standard **Markdown**.
 ```
+
+---
+
+## Contributing & Git Workflow
+
+To keep the `main` branch stable and production-ready:
+
+1. **Never commit directly to `main`** for new features, fixes, or refactors.
+2. **Create a feature branch** from `main`:
+   ```bash
+   git checkout main
+   git pull origin main
+   git checkout -b feat/your-feature-name
+   ```
+3. **Follow [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)** for all commit messages:
+   - `feat:` — a new feature (e.g. `feat(blog): add category filter pills`)
+   - `fix:` — a bug fix (e.g. `fix(admin): resolve config.yml path on /admin`)
+   - `docs:` — documentation-only changes (e.g. `docs: add Vercel deployment guide`)
+   - `style:` — UI/formatting changes that don't affect logic
+   - `refactor:` — code restructuring without changing behavior
+   - `chore:` — maintenance, dependencies, or tooling updates
+4. **Open a Pull Request (PR)** targeting `main`, verify the Vercel Preview deployment and `npm run build` pass, and merge only after review.
