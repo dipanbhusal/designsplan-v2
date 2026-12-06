@@ -14,6 +14,9 @@ logo_url: /admin/logo.svg
 site_url: https://designsplan-v2.vercel.app
 display_url: https://designsplan-v2.vercel.app
 
+# Editorial workflow enables "Save as Draft", "In Review", and "Ready" states
+publish_mode: editorial_workflow
+
 media_folder: "public/uploads"
 public_folder: "/uploads"
 
@@ -44,4 +47,5 @@ collections:
           options: ["Design", "Insights", "Process", "Architecture"],
           default: "Design",
         }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }
       - { label: "Body", name: "body", widget: "markdown" }

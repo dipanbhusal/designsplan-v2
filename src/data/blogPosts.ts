@@ -5,6 +5,7 @@ export interface BlogPost {
   date: string;
   rawDate: string;
   category: string;
+  draft: boolean;
   body: string;
   content: string[];
 }
@@ -50,6 +51,7 @@ function parseMarkdownPost(slug: string, rawFile: string): BlogPost {
     date: formatDisplayDate(rawDate),
     rawDate,
     category: frontmatter.category || "Design",
+    draft: frontmatter.draft === "true",
     body,
     content: paragraphs,
   };
@@ -66,4 +68,5 @@ export const posts: BlogPost[] = Object.entries(markdownModules)
     const slug = filePath.split("/").pop()?.replace(/\.md$/, "") || "";
     return parseMarkdownPost(slug, rawFile);
   })
+  .filter((post) => !post.draft)
   .sort((a, b) => (b.rawDate || "").localeCompare(a.rawDate || ""));
