@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import { useSEO } from "@/hooks/useSEO";
 
 const navLinks = [
   { label: "Residential", path: "/residential" },
@@ -10,6 +11,13 @@ const navLinks = [
 ];
 
 const Index = () => {
+  useSEO({
+    title: "DesignsPlan — Architecture & Design Studio",
+    description:
+      "Design drawings for buildings and retail spaces. Thoughtful, minimalist architecture shaped with precision since 2006.",
+    path: "/",
+  });
+
   return (
     <div className="min-h-screen w-full bg-purple-100 text-purple-950 flex flex-col justify-between selection:bg-purple-950 selection:text-purple-50">
       {/* Header — Apple-style frosted bar */}

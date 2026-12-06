@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, Clock, Search, X } from "lucide-react";
 import Layout from "@/components/Layout";
 import { posts, type BlogPost } from "@/data/blogPosts";
+import { useSEO } from "@/hooks/useSEO";
 
 const getReadingTime = (post: BlogPost) => {
   const words = post.content.join(" ").trim().split(/\s+/).length;
@@ -10,6 +11,13 @@ const getReadingTime = (post: BlogPost) => {
 };
 
 const Blog = () => {
+  useSEO({
+    title: "Journal & Blog",
+    description:
+      "Notes on architectural drawings, building codes, MEP coordination, and studio practice from DesignsPlan.",
+    path: "/blog",
+  });
+
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [query, setQuery] = useState<string>("");
 

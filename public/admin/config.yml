@@ -2,7 +2,7 @@ backend:
   name: github
   repo: dipanbhusal/designsplan-v2
   branch: main
-  base_url: https://designsplan-v2.vercel.app
+  base_url: https://designsplan.com
   auth_endpoint: /api/auth
 
 # Enable local backend for local development:
@@ -11,8 +11,8 @@ local_backend:
   url: http://localhost:8082/api/v1
 
 logo_url: /admin/logo.svg
-site_url: https://designsplan-v2.vercel.app
-display_url: https://designsplan-v2.vercel.app
+site_url: https://designsplan.com
+display_url: https://designsplan.com
 
 # Editorial workflow enables "Save as Draft", "In Review", and "Ready" states
 publish_mode: editorial_workflow

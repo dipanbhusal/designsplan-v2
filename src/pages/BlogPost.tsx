@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Clock, Link2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import Layout from "@/components/Layout";
 import { posts } from "@/data/blogPosts";
+import { useSEO } from "@/hooks/useSEO";
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -12,6 +13,14 @@ const BlogPost = () => {
 
   const [progress, setProgress] = useState(0);
   const [copied, setCopied] = useState(false);
+
+  useSEO({
+    title: post ? post.title : "Journal",
+    description: post
+      ? post.excerpt
+      : "Architectural insights and studio notes from DesignsPlan.",
+    path: post ? `/blog/${post.slug}` : "/blog",
+  });
 
   useEffect(() => {
     const onScroll = () => {
